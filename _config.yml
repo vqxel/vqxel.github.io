@@ -1,0 +1,26 @@
+title: Reza Bagheri
+description: Electrical engineering portfolio of Reza Bagheri
+url: "https://vqxel.github.io"
+baseurl: ""
+markdown: kramdown
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - CLAUDE.md
+  - README.md
+  - tmp/

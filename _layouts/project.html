@@ -1,0 +1,36 @@
+---
+layout: default
+---
+
+<article class="project-page">
+  <a class="back-link" href="{{ '/#work' | relative_url }}"><span aria-hidden="true">←</span> All work</a>
+
+  <header class="project-header">
+    <p class="eyebrow">{{ page.category }} <span aria-hidden="true">·</span> {{ page.period }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="project-deck">{{ page.summary }}</p>
+    {% if page.highlight %}<p class="project-result"><span>Result</span>{{ page.highlight }}</p>{% endif %}
+  </header>
+
+  {% if page.image %}
+    <figure class="project-hero-image">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+      {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+
+  <div class="project-body-grid">
+    <aside class="project-facts" aria-label="Project facts">
+      <div><h2>Role</h2><p>{{ page.role }}</p></div>
+      <div><h2>When</h2><p>{{ page.period }}</p></div>
+      <div><h2>Tools & methods</h2><ul>{% for item in page.tools %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      {% if page.external_url %}<div><h2>Link</h2><p><a href="{{ page.external_url }}" target="_blank" rel="noopener noreferrer">{{ page.external_label | default: 'View project' }} ↗</a></p></div>{% endif %}
+    </aside>
+    <div class="project-prose">{{ content }}</div>
+  </div>
+
+  <nav class="project-end-nav" aria-label="Project navigation">
+    <a href="{{ '/#work' | relative_url }}">← Back to all work</a>
+    <a href="mailto:rezq.bagheri@gmail.com">Discuss this work ↗</a>
+  </nav>
+</article>
