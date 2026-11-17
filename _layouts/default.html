@@ -29,5 +29,16 @@
         <a href="mailto:rezq.bagheri@gmail.com">rezq.bagheri@gmail.com</a>
       </div>
     </footer>
+    {% if site.visit_worker_url %}
+    <script>
+      fetch({{ site.visit_worker_url | jsonify }}, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        keepalive: true
+      }).catch(() => {});
+    </script>
+    {% endif %}
   </body>
 </html>

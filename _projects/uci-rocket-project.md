@@ -58,6 +58,6 @@ The IMU's accelerometer measures up to 24 g. It provides a second measurement fo
 
 *AFS schematic — in progress; not finalized*
 
-![In-progress UCI Rocket Project AFS PCB layout](/images/uci-afs-layout-in-progress.png)
+![In-progress AFS PCB layout beside a 3D rendering of the board](/images/uci-afs-layout-3d-in-progress.png)
 
-*AFS PCB layout — in progress; not finalized*
+*AFS PCB layout and 3D rendering — in progress; not finalized*

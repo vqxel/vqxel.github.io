@@ -2,6 +2,7 @@ title: Reza Bagheri
 description: Electrical engineering portfolio of Reza Bagheri
 url: "https://vqxel.github.io"
 baseurl: ""
+visit_worker_url: "https://forward.rezq-bagheri.workers.dev/"
 markdown: kramdown
 collections:
   projects:
