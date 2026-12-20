@@ -7,7 +7,7 @@ role: Independent project
 summary: I designed a garnet-shaped NFC board for a private shared logbook. The LED ring signals a new entry, and a phone tap opens the collection.
 image: /images/garnet-back.png
 image_alt: Back of the Garnet PCB with LED footprints around the perimeter and an ESP32-S3 footprint near the bottom
-image_caption: Altium render of the back of the Garnet PCB.
+image_caption: JLCPCB render of the back of the Garnet PCB.
 mark: "06"
 tools:
   - Altium Designer
