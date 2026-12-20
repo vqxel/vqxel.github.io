@@ -22,16 +22,6 @@ tools:
   - PCB validation
 ---
 
-## Measuring parachute deployment loads
-
-I wanted to measure the brief spike in load as the parachute opened. In three weeks, I took a three-axis acceleration logger from circuit design through PCB assembly, firmware development, and flight. We recovered the logger and used the recorded acceleration to estimate the force on the recovery system during deployment.
-
-### Recording at 32 kHz
-
-At 32,000 samples per second, the STM32 had about 31 microseconds between samples. The accelerometer produced data continuously, while the NAND flash accepted writes in pages. I wrote the firmware in C to bridge those two timing requirements.
-
-I used SPI with DMA to move samples into a circular buffer. That let the logger collect new measurements while it wrote earlier samples to flash. I also added checks for stalled sensor interrupts and a growing sensor FIFO so the firmware could detect and recover from acquisition problems.
-
 ## Ground station electronics (GSE)
 
 I designed the circuit, schematic, and layout for a four-layer GSE data collection PCB, with signal filtering as a design priority. The system collects rocket test data at two different rates.
@@ -46,13 +36,63 @@ I designed the circuit, schematic, and layout for a four-layer GSE data collecti
 
 ### Data acquisition
 
-An STM32 collects slower measurements at 10–100 Hz. For faster measurements, hardware filters condition the signals before an NI DAQ samples at 250 kHz shared across multiple channels.
+The board accepts 0–5 V signals and 4–20 mA signals from both two-wire and three-wire transmitters. I designed two analog signal paths with different Butterworth low-pass filters.
+
+- **NI DAQ** — The faster GSE channels use a 1 kHz cutoff and sample at 2 kS/s per channel.
+- **STM32** — The slower channels use a 50 Hz cutoff for a target sampling rate of 100 samples per second per channel.
 
 The STM32 sends lower-frequency data directly to the host PC over Ethernet using UDP. The NI DAQ sends higher-frequency data over USB-C to a proxy PC, which forwards it to the primary host PC over a separate UDP connection. The host PC aligns the two streams by timestamp as closely as possible and stores them locally in Parquet files. Our live interface displays decimated data so we can monitor and control the rocket during tests.
 
 ### Recovering detail in load cell data
 
 A moving-average filter in the acquisition path smoothed out fast changes in our load cell measurements. I used Python and NumPy to reconstruct the signal as far as the recorded data allowed, then plotted the results in Matplotlib to compare filters after the test. Some detail was lost in the original averaging step, which limited what I could recover.
+
+### Next board revision
+
+We’re redesigning the board with higher-performance onboard ADCs. We’re also working on a switching circuit that uses MOSFETs and analog switches to select the channel type and pass the measurement signal through to the acquisition circuitry.
+
+## Accelerometer Monitoring Instrument (AMI)
+
+How hard does the main parachute pull when it opens? We had a model for that brief load spike, but we needed flight data to check it. In three weeks I designed, assembled, programmed, and flew a three-axis acceleration logger to measure the event.
+
+![AMI in its angled launch fixture with the STM32 and USB connector visible](/images/ami-mount.jpg)
+
+*The assembled logger in its flight fixture. The angle of the mount determines how much acceleration we can measure along the rocket’s axis.*
+
+### Getting more range from three axes
+
+The accelerometer measures up to 60 g on each axis. We expected the main parachute to pull along the rocket’s longitudinal axis, so we mounted the board at an angle that splits that acceleration equally across all three sensor axes.
+
+With perfect alignment, each axis sees 1/√3 of the total. That gives a theoretical limit of **60√3 ≈ 104 g** along the expected direction. An off-axis load can saturate one channel sooner.
+
+[View the AMI circuit schematic (PDF, titled AFS2 in KiCad)](/images/ami-schematic.pdf)
+
+[![AMI PCB layout with the STM32, flash memory and sensor routing](/images/ami-layout.png)](/images/ami-layout.png)
+
+*PCB layout. Select the image to inspect the routing.*
+
+![3D rendering of the AMI board with USB-C and thermocouple connectors](/images/ami-render.png)
+
+*Board render before assembly.*
+
+### Keeping up with 32,000 samples per second
+
+A new sample arrived every 31.25 µs. The accelerometer produced a steady stream of data, but the NAND flash accepted writes in pages. My STM32 firmware used SPI and DMA to move samples into a circular buffer while earlier samples were being written to flash.
+
+I added checks for stalled data-ready interrupts and a growing sensor FIFO. If acquisition stopped or fell behind, the firmware could restart collection without waiting for a command from the ground.
+
+### Launch day
+
+I had planned to arm AMI remotely through a LoRa board. I ran out of time to finish the integration, so we armed the logger at the pad using a USB command-line interface I wrote.
+
+<figure>
+  <a href="/images/ami-launch.jpg"><img src="/images/ami-launch.jpg" alt="Rocket on the launch rail with a red band below the nose cone" loading="lazy" style="display:block;width:100%;max-width:440px;height:auto;margin:auto"></a>
+  <figcaption>AMI flew just below the red band near the nose cone.</figcaption>
+</figure>
+
+We recovered the logger and used the acceleration record to estimate the parachute opening load. The estimate was in the same order of magnitude as our model predicted. We plan to fly AMI again to see how much the load varies between deployments.
+
+The biggest lesson for me was how to size the processor. Next time I’d budget CPU time, peripheral bandwidth, and buffer space for the busiest part of a flash write before choosing the microcontroller. That would give me a clearer idea of how much margin I have when several peripherals need service at once.
 
 ## Engine control unit (ECU)
 
@@ -61,19 +101,3 @@ I validated an engine control unit PCB that integrates STM32 microcontrollers, a
 The PCB is designed to control the plumbing for the rocket's engines.
 
 I'm developing firmware that uses LoRa to connect to another custom PCB, the TRS, for wireless data streaming during flight. This is planned as the primary telemetry link for flights.
-
-## Early avionics flight sensor design (AFS)
-
-I designed a custom AFS PCB to measure conditions during parachute recovery. Its sensors include a high-g accelerometer, a second accelerometer integrated with a gyroscope in an IMU, a barometric altimeter, and a thermocouple. The schematic and layout shown below show an early design revision.
-
-The high-g accelerometer measures up to 60 g per axis. We expect roughly 40–50 g during drogue deployment, when the rocket's orientation may be unpredictable. Main-parachute deployment could reach about 80 g, but the drogue should make the direction of that load more predictable. By orienting the sensor so that this load is distributed across its three axes, the design aims to measure up to about 104 g along that expected direction without exceeding 60 g on any one axis.
-
-The IMU's accelerometer measures up to 24 g. It provides a second measurement for comparison with the high-g sensor during lower-acceleration phases, such as powered flight. The barometric altimeter and thermocouple measure pressure and temperature so we can better understand the conditions that affect parachute drag.
-
-![In-progress UCI Rocket Project AFS circuit schematic](/images/uci-afs-schematic-in-progress.png)
-
-*AFS schematic — in progress; not finalized*
-
-![In-progress AFS PCB layout beside a 3D rendering of the board](/images/uci-afs-layout-3d-in-progress.png)
-
-*AFS PCB layout and 3D rendering — in progress; not finalized*

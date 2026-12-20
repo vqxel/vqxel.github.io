@@ -27,17 +27,17 @@ Micromouse is an autonomous robot that explores an unknown 16-by-16 maze and fin
 
 I revised the two-layer STM32 board for each prototype. The PCB serves as the chassis, with 3D-printed motor mounts. I designed the circuit, schematic, and layout, manufactured the board, assembled it using reflow and manual soldering, and validated the hardware.
 
-The sensing system includes infrared wall sensors, a six-degree-of-freedom IMU, a high-frequency mouse sensor, and wheel encoders. Motor control uses PWM and feedback from the motion sensors.
+The biggest change across the five versions was the sensor stack. I added measurements to improve the extended Kalman filter’s estimate of position and heading. The final sensor stack includes infrared wall sensors, a six-degree-of-freedom IMU, a high-frequency mouse sensor, and wheel encoders. Motor control uses PWM and feedback from the motion sensors.
 
 The final iteration includes a Nordic nRF52832 BLE microcontroller for wireless communication. It communicates with the primary STM32 over UART and relays data between the robot and a connected host device.
 
 The final revision still had two limitations. The robot struggled to drive consistently, and the UART link limited the rate at which I could stream telemetry. I considered a different motor driver and an SPI link, but neither change made it into the final board.
 
-Latest PCB layout:
+Final PCB layout
 
 ![Micromouse PCB layout showing the board outline, components, and traces](/images/micromouse-pcb-layout.png)
 
-Latest circuit schematic:
+Final schematic
 
 ![Micromouse circuit schematic showing the robot's electrical systems](/images/micromouse-schematic.png)
 
@@ -49,6 +49,8 @@ I developed firmware for the STM32 and nRF52832, along with laptop software, so 
 
 The STM32 decodes commands for tasks such as tuning PID loops and smooth-turn speeds and radii. It also streams telemetry to the laptop over BLE, including battery level, speed, and its internal maze map. This has been useful for debugging.
 
-Custom control interface:
+I spent most of my development time on state estimation and telemetry. I finished the project without completing a fully autonomous maze run.
+
+The control interface I used for testing is shown below.
 
 ![Micromouse telemetry software showing BLE controls, live measurements, and telemetry plots](/images/micromouse-ble-telemetry.png)

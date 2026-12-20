@@ -23,7 +23,7 @@ tools:
 
 ## Bringing up printer subsystems
 
-I worked with mechanical engineers to get motors and electronics running on the printer. While writing controls for these subsystems, I discovered that our voltage measurements lagged by about 600 ms. A reading could be accurate and still describe what the printer was doing more than half a second ago.
+I worked with mechanical engineers to get motors and electronics running on the printer. While writing subsystem controls, I noticed the feedback couldn’t keep up with rapid changes in the printer. I traced the signal through the measurement pipeline and found that the voltage readings were about 600 ms behind.
 
 ## Test platform
 

@@ -2,9 +2,9 @@
 title: Garnet
 order: 6
 category: NFC & PCB design
-period: In progress
+period: In progress · PCBs ordered
 role: Independent project
-summary: I designed a garnet-shaped PCB that lets a phone open different links with a tap. The board combines a printed NFC antenna, an ESP32-S3, and a ring of addressable LEDs.
+summary: I designed a garnet-shaped NFC board for a private shared logbook. The LED ring signals a new entry, and a phone tap opens the collection.
 mark: "06"
 tools:
   - Altium Designer
@@ -15,9 +15,13 @@ tools:
   - Cloudflare Workers
 ---
 
-## A gift that changes over time
+## A shared logbook
 
-I wanted to make a gift that could change what someone sees when they tap it with their phone. I based the board outline on a garnet necklace and drew the facets in the front silkscreen. The front also had to work as the tap surface, so the shape of the gift influenced where I could place the electronics.
+I wanted a way to let someone know I’d added a memory to our shared logbook without sending another phone notification. The idea is simple. When someone posts an event from one Garnet, the others light up. A tap with a phone opens the new entry and lets the reader browse earlier memories.
+
+I’ve ordered the first boards. Once they arrive, I’ll test the NFC read range and the lighting on the assembled hardware.
+
+I based the board outline on a garnet necklace and drew the facets in the front silkscreen. The front also had to work as the tap surface, so the shape of the gift influenced where I could place the electronics.
 
 ## Fitting the antenna into the artwork
 
