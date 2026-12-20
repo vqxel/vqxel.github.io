@@ -35,6 +35,6 @@ The design uses an NXP NT3H2111 tag with two interfaces. A phone reads the link 
 
 ## Lighting the perimeter
 
-I wrote an Altium script to place addressable LEDs around the curved edge of the board. The script rotates each LED to follow the local tangent and lets me adjust the spacing and distance from the edge. I could change the layout without repositioning each LED by hand.
+Addressable LEDs are placed around the curved edge of the board. Working with AI, I wrote a script to place them automatically accounting for keepout regions, spacing constraints, and dynamic density/other factors. The script rotates each LED to follow the local tangent and lets me adjust the spacing and distance from the edge. I could change the layout without repositioning each LED by hand. This was useful to try out a bunch of different configurations to see what I liked most.
 
 USB-C supplies 5 V for the LEDs. A regulator powers the ESP32-S3 at 3.3 V, and a level shifter connects its data output to the LED chain.
