@@ -22,32 +22,6 @@ tools:
   - PCB validation
 ---
 
-## Ground station electronics (GSE)
-
-I designed the circuit, schematic, and layout for a four-layer GSE data collection PCB, with signal filtering as a design priority. The system collects rocket test data at two different rates.
-
-![UCI Rocket Project GSE circuit schematic](/images/uci-gse-schematic.png)
-
-*GSE schematic*
-
-![UCI Rocket Project GSE PCB layout](/images/uci-gse-pcb-layout.png)
-
-*GSE PCB layout*
-
-### Data acquisition
-
-The board accepts 0–5 V signals and 4–20 mA signals from both two-wire and three-wire transmitters. The NI DAQ samples each GSE channel at >2 kS/s. I built a butterworth filter with a cutoff at 1 kHz to minimize aliasing.
-
-The STM32 sends lower-frequency data directly to the host PC over Ethernet using UDP. The NI DAQ sends higher-frequency data over USB-C to a proxy PC, which forwards it to the primary host PC over a separate UDP connection. The host PC aligns the two streams by timestamp as closely as possible and stores them locally in Parquet files. Our live interface displays decimated data so we can monitor and control the rocket during tests.
-
-### Recovering detail in load cell data
-
-A moving-average filter in the acquisition path smoothed out fast changes in our load cell measurements. I used Python and NumPy to reconstruct the signal as far as the recorded data allowed, then plotted the results in Matplotlib to compare filters after the test. Some detail was lost in the original averaging step, which limited what I could recover.
-
-### Next board revision
-
-We’re redesigning the board with higher-performance onboard ADCs. We’re also working on a switching circuit that uses MOSFETs and analog switches to select the channel type and pass the measurement signal through to the acquisition circuitry.
-
 ## Accelerometer Monitoring Instrument (AMI)
 
 How hard does the main parachute pull when it opens? We had a model for that brief load spike, but we needed flight data to check it. In three weeks I designed, assembled, programmed, and flew a three-axis acceleration logger to measure the event.
@@ -98,6 +72,32 @@ AMI recorded its highest acceleration magnitude during the apogee and drogue seq
 We recovered the logger and used the acceleration record to estimate the parachute opening load. The estimate was in the same order of magnitude as our model predicted. We plan to fly AMI again to see how much the load varies between deployments.
 
 The biggest lesson for me was how to size the processor. Next time I’d budget CPU time, peripheral bandwidth, and buffer space for the busiest part of a flash write before choosing the microcontroller. That would give me a clearer idea of how much margin I have when several peripherals need service at once.
+
+## Ground station electronics (GSE)
+
+I designed the circuit, schematic, and layout for a four-layer GSE data collection PCB, with signal filtering as a design priority. The system collects rocket test data at two different rates.
+
+![UCI Rocket Project GSE circuit schematic](/images/uci-gse-schematic.png)
+
+*GSE schematic*
+
+![UCI Rocket Project GSE PCB layout](/images/uci-gse-pcb-layout.png)
+
+*GSE PCB layout*
+
+### Data acquisition
+
+The board accepts 0–5 V signals and 4–20 mA signals from both two-wire and three-wire transmitters. The NI DAQ samples each GSE channel at >2 kS/s. I built a butterworth filter with a cutoff at 1 kHz to minimize aliasing.
+
+The STM32 sends lower-frequency data directly to the host PC over Ethernet using UDP. The NI DAQ sends higher-frequency data over USB-C to a proxy PC, which forwards it to the primary host PC over a separate UDP connection. The host PC aligns the two streams by timestamp as closely as possible and stores them locally in Parquet files. Our live interface displays decimated data so we can monitor and control the rocket during tests.
+
+### Recovering detail in load cell data
+
+A moving-average filter in the acquisition path smoothed out fast changes in our load cell measurements. I used Python and NumPy to reconstruct the signal as far as the recorded data allowed, then plotted the results in Matplotlib to compare filters after the test. Some detail was lost in the original averaging step, which limited what I could recover.
+
+### Next board revision
+
+We’re redesigning the board with higher-performance onboard ADCs. We’re also working on a switching circuit that uses MOSFETs and analog switches to select the channel type and pass the measurement signal through to the acquisition circuitry.
 
 ## Engine control unit (ECU)
 
