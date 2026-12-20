@@ -5,6 +5,9 @@ category: NFC & PCB design
 period: In progress · PCBs ordered
 role: Independent project
 summary: I designed a garnet-shaped NFC board for a private shared logbook. The LED ring signals a new entry, and a phone tap opens the collection.
+image: /images/garnet-back.png
+image_alt: Back of the Garnet PCB with LED footprints around the perimeter and an ESP32-S3 footprint near the bottom
+image_caption: Altium render of the back of the Garnet PCB.
 mark: "06"
 tools:
   - Altium Designer
@@ -14,6 +17,8 @@ tools:
   - USB-C
   - Cloudflare Workers
 ---
+
+I designed Garnet in a couple of days as a gift. I wanted a small project that would let me learn Altium Designer while practicing PCB layout on an unusual board shape.
 
 ## A shared logbook
 
