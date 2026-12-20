@@ -36,10 +36,7 @@ I designed the circuit, schematic, and layout for a four-layer GSE data collecti
 
 ### Data acquisition
 
-The board accepts 0–5 V signals and 4–20 mA signals from both two-wire and three-wire transmitters. I designed two analog signal paths with different Butterworth low-pass filters.
-
-- **NI DAQ** — The faster GSE channels use a 1 kHz cutoff and sample at 2 kS/s per channel.
-- **STM32** — The slower channels use a 50 Hz cutoff for a target sampling rate of 100 samples per second per channel.
+The board accepts 0–5 V signals and 4–20 mA signals from both two-wire and three-wire transmitters. The NI DAQ samples each GSE channel at 2 kS/s, giving a Nyquist frequency of 1 kHz per channel.
 
 The STM32 sends lower-frequency data directly to the host PC over Ethernet using UDP. The NI DAQ sends higher-frequency data over USB-C to a proxy PC, which forwards it to the primary host PC over a separate UDP connection. The host PC aligns the two streams by timestamp as closely as possible and stores them locally in Parquet files. Our live interface displays decimated data so we can monitor and control the rocket during tests.
 
