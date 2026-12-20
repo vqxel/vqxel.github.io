@@ -1,0 +1,36 @@
+---
+title: Garnet
+order: 6
+category: NFC & PCB design
+period: In progress
+role: Independent project
+summary: I designed a garnet-shaped PCB that lets a phone open different links with a tap. The board combines a printed NFC antenna, an ESP32-S3, and a ring of addressable LEDs.
+mark: "06"
+tools:
+  - Altium Designer
+  - ESP32-S3
+  - NXP NT3H2111
+  - NFC and I²C
+  - USB-C
+  - Cloudflare Workers
+---
+
+## A gift that changes over time
+
+I wanted to make a gift that could change what someone sees when they tap it with their phone. I based the board outline on a garnet necklace and drew the facets in the front silkscreen. The front also had to work as the tap surface, so the shape of the gift influenced where I could place the electronics.
+
+## Fitting the antenna into the artwork
+
+I laid out a rectangular spiral in copper on the front of the two-layer board. I kept the ground pours clear of the antenna area and put the ESP32-S3 and NFC chip on the back. That left the artwork visible and gave me room to route the coil ends to the tag.
+
+The NFC tag operates at 13.56 MHz. I used an unloaded resonance target of 14.5 MHz as a starting point and included a footprint for a tuning capacitor. The actual resonance and read range still need to be measured on the assembled board.
+
+## Changing the destination
+
+The design uses an NXP NT3H2111 tag with two interfaces. A phone reads the link over NFC, and the ESP32-S3 can update the link over I²C as the device state changes. I also built the web backend using Cloudflare Workers.
+
+## Lighting the perimeter
+
+I wrote an Altium script to place addressable LEDs around the curved edge of the board. The script rotates each LED to follow the local tangent and lets me adjust the spacing and distance from the edge. I could change the layout without repositioning each LED by hand.
+
+USB-C supplies 5 V for the LEDs. A regulator powers the ESP32-S3 at 3.3 V, and a level shifter connects its data output to the LED chain.
