@@ -87,6 +87,14 @@ I had planned to arm AMI remotely through a LoRa board. I ran out of time to fin
   <figcaption>AMI flew just below the red band near the nose cone.</figcaption>
 </figure>
 
+### Flight test 8 results
+
+AMI recorded its highest acceleration magnitude during the apogee and drogue sequence, **68.06 g** at 17.740 seconds after launch. The main parachute deployed early, producing a second peak of **66.78 g** at 23.852 seconds.
+
+[![Acceleration magnitude from launch through landing, with peaks marked for launch, drogue deployment, accidental main deployment, main charges and line damage, and landing.](/images/ami-flight-test-8.png)](/images/ami-flight-test-8.png)
+
+*Dashed lines mark event times. The dots show when the measured acceleration peaked. Select the plot to view the full-size trace and event table.*
+
 We recovered the logger and used the acceleration record to estimate the parachute opening load. The estimate was in the same order of magnitude as our model predicted. We plan to fly AMI again to see how much the load varies between deployments.
 
 The biggest lesson for me was how to size the processor. Next time I’d budget CPU time, peripheral bandwidth, and buffer space for the busiest part of a flash write before choosing the microcontroller. That would give me a clearer idea of how much margin I have when several peripherals need service at once.
